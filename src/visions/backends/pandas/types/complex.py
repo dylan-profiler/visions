@@ -7,15 +7,8 @@ from pandas.api import types as pdt
 
 from visions.backends.pandas import test_utils
 from visions.backends.pandas.series_utils import series_not_empty
-from visions.backends.shared.parallelization_engines import pandas_apply
 from visions.types.complex import Complex
 from visions.types.string import String
-
-
-def imaginary_in_string(
-    series: pd.Series, imaginary_indicator: tuple = ("j", "i")
-) -> bool:
-    return any(any(v in s for v in imaginary_indicator) for s in series)
 
 
 def convert_val_to_complex(val: str) -> Union[complex, float]:
@@ -25,20 +18,39 @@ def convert_val_to_complex(val: str) -> Union[complex, float]:
     )
 
 
+def has_imaginary_marker(series: pd.Series) -> bool:
+    """Report whether any value contains ``j`` or ``J``."""
+    try:
+        return bool(series.str.contains("j", case=False, regex=False, na=False).any())
+    except (AttributeError, TypeError):
+        return any("j" in v.lower() for v in series if isinstance(v, str))
+
+
 def convert_to_complex_series(series: pd.Series) -> pd.Series:
-    return pandas_apply(series, convert_val_to_complex)
+    """Parse each value with ``complex()``; values with a NaN component become NaN.
+
+    Raises:
+        ValueError: A value is not a valid complex literal.
+        TypeError: A value is not a string or number.
+    """
+    values = np.array(
+        [convert_val_to_complex(v) for v in series.to_numpy(dtype=object)],
+        dtype=complex,
+    )
+    return pd.Series(values, index=series.index, name=series.name)
 
 
 @Complex.register_relationship(String, pd.Series)
 def string_is_complex(series: pd.Series, state: dict) -> bool:
+    if not has_imaginary_marker(series):
+        return False
+
     coerced_series = test_utils.option_coercion_evaluator(convert_to_complex_series)(
         series
     )
 
-    return (
-        coerced_series is not None
-        and not all(v.imag == 0 for v in coerced_series.dropna())
-        and imaginary_in_string(series)
+    return coerced_series is not None and bool(
+        np.any(np.imag(coerced_series.to_numpy()) != 0)
     )
 
 
