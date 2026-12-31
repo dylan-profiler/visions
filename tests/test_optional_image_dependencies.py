@@ -1,7 +1,7 @@
 import subprocess
 import sys
 
-from PIL import Image
+import pytest
 
 from visions.utils.images.image_utils import extract_exif, hash_image, open_image
 
@@ -36,6 +36,7 @@ def test_image_helpers_name_the_missing_module_when_called():
 
 
 def test_image_helpers_work_with_image_extra(tmp_path):
+    Image = pytest.importorskip("PIL.Image")
     path = tmp_path / "image.png"
     Image.new("RGB", (8, 8)).save(path)
 
