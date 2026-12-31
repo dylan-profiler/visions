@@ -1,4 +1,5 @@
 import math
+import re
 from typing import Union
 
 import numpy as np
@@ -10,39 +11,60 @@ from visions.backends.pandas.series_utils import series_not_empty
 from visions.types.complex import Complex
 from visions.types.string import String
 
+_NUMERIC_I_SUFFIX = re.compile(r"([0-9.]|nan|inf|infinity)i(\s*\)?\s*)$", re.IGNORECASE)
+
+
+def imaginary_in_string(
+    series: pd.Series, imaginary_indicator: tuple = ("j", "i")
+) -> bool:
+    """Report whether any value contains an imaginary indicator, ignoring case."""
+    try:
+        return any(
+            series.str.contains(v, case=False, regex=False, na=False).any()
+            for v in imaginary_indicator
+        )
+    except (AttributeError, TypeError):
+        return any(
+            v in s.lower()
+            for s in series
+            if isinstance(s, str)
+            for v in imaginary_indicator
+        )
+
+
+def normalize_imaginary_suffix(val: str) -> str:
+    """Rewrite a trailing numeric ``i`` suffix to ``j``, so ``'2+3i'`` becomes ``'2+3j'``."""
+    if val.rstrip(" )")[-1:] not in ("i", "I"):
+        return val
+    return _NUMERIC_I_SUFFIX.sub(r"\1j\2", val)
+
 
 def convert_val_to_complex(val: str) -> Union[complex, float]:
+    if isinstance(val, str):
+        val = normalize_imaginary_suffix(val)
     result = complex(val)
     return (
         np.nan if any(math.isnan(val) for val in (result.real, result.imag)) else result
     )
 
 
-def has_imaginary_marker(series: pd.Series) -> bool:
-    """Report whether any value contains ``j`` or ``J``."""
-    try:
-        return bool(series.str.contains("j", case=False, regex=False, na=False).any())
-    except (AttributeError, TypeError):
-        return any("j" in v.lower() for v in series if isinstance(v, str))
-
-
 def convert_to_complex_series(series: pd.Series) -> pd.Series:
-    """Parse each value with ``complex()``; values with a NaN component become NaN.
+    """Parse each value as a complex number; values with a NaN component become NaN.
 
     Raises:
         ValueError: A value is not a valid complex literal.
         TypeError: A value is not a string or number.
     """
-    values = np.array(
+    parsed = np.array(
         [convert_val_to_complex(v) for v in series.to_numpy(dtype=object)],
         dtype=complex,
     )
-    return pd.Series(values, index=series.index, name=series.name)
+    return pd.Series(parsed, index=series.index, name=series.name)
 
 
 @Complex.register_relationship(String, pd.Series)
 def string_is_complex(series: pd.Series, state: dict) -> bool:
-    if not has_imaginary_marker(series):
+    if not imaginary_in_string(series):
         return False
 
     coerced_series = test_utils.option_coercion_evaluator(convert_to_complex_series)(
