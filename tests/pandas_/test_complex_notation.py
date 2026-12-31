@@ -18,6 +18,9 @@ from visions.typesets import StandardSet
         (["1+2J", "inf"], [1 + 2j, complex(np.inf, 0)]),
         (["1+2i", "NaN"], [1 + 2j, np.nan]),
         (["1+2j", "3-4i"], [1 + 2j, 3 - 4j]),
+        (["(1+2i )", " 3-4i "], [1 + 2j, 3 - 4j]),
+        (["1e3i", "-2.5e-1i"], [1000j, -0.25j]),
+        (["1+infi", "2-nanI"], [complex(1, np.inf), np.nan]),
     ],
 )
 def test_complex_notation_is_complex(values, expected):
