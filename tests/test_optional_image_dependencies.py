@@ -67,3 +67,19 @@ def test_inference_without_geometry_extra():
     result = run_with_hidden_modules(["shapely"], code)
     assert result.returncode == 0, result.stderr
     assert result.stdout.split() == ["String", "Float", "String"]
+
+
+def test_missing_extras_log_no_backend_warning():
+    result = run_with_hidden_modules(
+        ["shapely", "PIL", "imagehash", "pyspark"], "import visions"
+    )
+    assert result.returncode == 0, result.stderr
+    assert "backend NOT loaded" not in result.stderr
+
+
+def test_broken_backend_logs_warning():
+    result = run_with_hidden_modules(
+        ["visions.backends.pandas.types.string"], "import visions"
+    )
+    assert result.returncode == 0, result.stderr
+    assert "Pandas backend NOT loaded" in result.stderr
