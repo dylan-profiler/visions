@@ -133,6 +133,13 @@ contains_map = {
         "str_complex_i",
         "str_complex_upper_j",
         "str_i_not_complex",
+        "str_complex_i_space",
+        "str_complex_i_exp",
+        "str_complex_i_inf",
+        "str_complex_i_nan",
+        "str_complex_mixed_ij",
+        "str_complex_upper_j_inf",
+        "str_i_letters",
         "uuid_series_str",
         "str_int_leading_zeros",
         "email_address_str",
@@ -292,6 +299,13 @@ inference_map = {
     "str_complex_i": Complex,
     "str_complex_upper_j": Complex,
     "str_i_not_complex": String,
+    "str_complex_i_space": Complex,
+    "str_complex_i_exp": Complex,
+    "str_complex_i_inf": Complex,
+    "str_complex_i_nan": Complex,
+    "str_complex_mixed_ij": Complex,
+    "str_complex_upper_j_inf": Complex,
+    "str_i_letters": String,
     "uuid_series": UUID,
     "uuid_series_str": UUID,
     "uuid_series_missing": UUID,
@@ -336,7 +350,18 @@ convert_map = [
     (
         Complex,
         String,
-        {"str_complex", "str_complex_nan", "str_complex_i", "str_complex_upper_j"},
+        {
+            "str_complex",
+            "str_complex_nan",
+            "str_complex_i",
+            "str_complex_upper_j",
+            "str_complex_i_space",
+            "str_complex_i_exp",
+            "str_complex_i_inf",
+            "str_complex_i_nan",
+            "str_complex_mixed_ij",
+            "str_complex_upper_j_inf",
+        },
     ),
     (
         Float,
@@ -406,6 +431,22 @@ cast_results = {
     ),
     "str_complex_upper_j": pd.Series(
         [complex(1, 2), complex(3, -4)], dtype=np.complex128
+    ),
+    "str_complex_i_space": pd.Series(
+        [complex(1, 2), complex(3, -4)], dtype=np.complex128
+    ),
+    "str_complex_i_exp": pd.Series(
+        [complex(0, 1000), complex(0, -0.25)], dtype=np.complex128
+    ),
+    "str_complex_i_inf": pd.Series(
+        [complex(1, float("inf")), complex(2, float("-inf"))], dtype=np.complex128
+    ),
+    "str_complex_i_nan": pd.Series([complex(1, 2), np.nan], dtype=np.complex128),
+    "str_complex_mixed_ij": pd.Series(
+        [complex(1, 2), complex(3, -4)], dtype=np.complex128
+    ),
+    "str_complex_upper_j_inf": pd.Series(
+        [complex(1, 2), complex(float("inf"), 0)], dtype=np.complex128
     ),
     "complex_series_float": pd.Series([0, 1, 3, -1], dtype=np.int64),
     "complex_series_py_float": pd.Series([0, 1, 3], dtype=np.int64),
