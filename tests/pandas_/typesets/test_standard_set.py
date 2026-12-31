@@ -107,6 +107,9 @@ contains_map = {
         "string_flt_nan",
         "str_complex",
         "str_complex_nan",
+        "str_complex_i",
+        "str_complex_upper_j",
+        "str_i_not_complex",
         "uuid_series_str",
         "str_int_leading_zeros",
         "email_address_str",
@@ -275,6 +278,9 @@ inference_map = {
     "ordinal": Categorical,
     "str_complex": Complex,
     "str_complex_nan": Complex,
+    "str_complex_i": Complex,
+    "str_complex_upper_j": Complex,
+    "str_i_not_complex": String,
     "uuid_series": Object,
     "uuid_series_str": String,
     "uuid_series_missing": Object,
@@ -315,7 +321,11 @@ def test_inference(name, series, inference_type, typeset, difference):
 convert_map = [
     # Model type, Relation type
     (Integer, Float, {"int_nan_series", "float_series2"}),
-    (Complex, String, {"str_complex", "str_complex_nan"}),
+    (
+        Complex,
+        String,
+        {"str_complex", "str_complex_nan", "str_complex_i", "str_complex_upper_j"},
+    ),
     (
         Float,
         String,
@@ -383,6 +393,12 @@ cast_results = {
     ),
     "str_complex_nan": pd.Series(
         [complex(1, 1), complex(2, 2), complex(10, 100), np.nan], dtype=np.complex128
+    ),
+    "str_complex_i": pd.Series(
+        [complex(2, 3), complex(1, -2), complex(3, -4)], dtype=np.complex128
+    ),
+    "str_complex_upper_j": pd.Series(
+        [complex(1, 2), complex(3, -4)], dtype=np.complex128
     ),
     "complex_series_float": pd.Series([0, 1, 3, -1], dtype=np.int64),
     "complex_series_py_float": pd.Series([0, 1, 3], dtype=np.int64),

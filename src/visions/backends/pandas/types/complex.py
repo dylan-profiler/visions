@@ -6,11 +6,11 @@ from pandas.api import types as pdt
 
 from visions.backends.pandas import test_utils
 from visions.backends.pandas.series_utils import series_not_empty
+from visions.backends.shared.complex_notation import normalize_imaginary_suffix
 from visions.types.complex import Complex
 from visions.types.string import String
 
 HEAD_SIZE = 5
-_I_SUFFIX_PREFIXES = ("nan", "inf", "infinity")
 
 
 def imaginary_in_string(
@@ -25,19 +25,6 @@ def imaginary_in_string(
         series.str.contains(v, case=False, regex=False, na=False).any()
         for v in imaginary_indicator
     )
-
-
-def normalize_imaginary_suffix(val: str) -> str:
-    """Rewrite a trailing numeric ``i`` suffix to ``j``, so ``'2+3i'`` becomes ``'2+3j'``."""
-    end = len(val.rstrip())
-    if val[end - 1 : end] == ")":
-        end = len(val[: end - 1].rstrip())
-    if end < 2 or val[end - 1] not in "iI":
-        return val
-    before = val[: end - 1]
-    if before[-1] in "0123456789." or before.lower().endswith(_I_SUFFIX_PREFIXES):
-        return before + "j" + val[end:]
-    return val
 
 
 def convert_val_to_complex(val: str) -> Union[complex, float]:
