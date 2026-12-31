@@ -16,16 +16,15 @@ _I_SUFFIX_PREFIXES = ("nan", "inf", "infinity")
 def imaginary_in_string(
     series: pd.Series, imaginary_indicator: tuple = ("j", "i")
 ) -> bool:
-    """Report whether any value contains an imaginary indicator, ignoring case."""
-    if isinstance(series.dtype, pd.StringDtype):
-        return any(
-            series.str.contains(v, case=False, regex=False, na=False).any()
-            for v in imaginary_indicator
-        )
-    text = "".join(
-        v for v in series.to_numpy(dtype=object) if isinstance(v, str)
-    ).lower()
-    return any(v in text for v in imaginary_indicator)
+    """Report whether any value contains an imaginary indicator, ignoring case.
+
+    Raises:
+        AttributeError: The series has no ``.str`` accessor.
+    """
+    return any(
+        series.str.contains(v, case=False, regex=False, na=False).any()
+        for v in imaginary_indicator
+    )
 
 
 def normalize_imaginary_suffix(val: str) -> str:
@@ -80,8 +79,12 @@ def string_is_complex(series: pd.Series, state: dict) -> bool:
     if not head_parses_as_complex(series):
         return False
 
-    if not imaginary_in_string(series):
-        return False
+    try:
+        if not imaginary_in_string(series):
+            return False
+    except AttributeError:
+        # Sparse and other non-``.str`` columns fall through to the full parse.
+        pass
 
     coerced_series = test_utils.option_coercion_evaluator(convert_to_complex_series)(
         series
