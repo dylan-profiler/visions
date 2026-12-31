@@ -7,7 +7,6 @@ import visions.backends.pandas.types.date_time
 import visions.backends.pandas.types.email_address
 import visions.backends.pandas.types.file
 import visions.backends.pandas.types.float
-import visions.backends.pandas.types.geometry
 import visions.backends.pandas.types.image
 import visions.backends.pandas.types.integer
 import visions.backends.pandas.types.ip_address
@@ -21,3 +20,7 @@ import visions.backends.pandas.types.time
 import visions.backends.pandas.types.time_delta
 import visions.backends.pandas.types.url
 import visions.backends.pandas.types.uuid
+from visions.backends.shared.utilities import has_import
+
+if has_import("shapely"):
+    import visions.backends.pandas.types.geometry
