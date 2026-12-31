@@ -1,16 +1,18 @@
+from __future__ import annotations
+
 from importlib import util as import_util
 from pathlib import Path
-from typing import Optional, Tuple, Union
+from typing import TYPE_CHECKING
 
-import imagehash
-from PIL import ExifTags, Image
+if TYPE_CHECKING:
+    from PIL import Image
 
 HAS_IMGHDR = import_util.find_spec("imghdr") is not None
 HAS_PUREMAGIC = import_util.find_spec("puremagic") is not None
 HAS_IMAGE_SUPPORT = HAS_IMGHDR or HAS_PUREMAGIC
 
 
-def open_image(path: Path) -> Optional[Image.Image]:
+def open_image(path: Path) -> Image.Image | None:
     """
 
     Args:
@@ -19,6 +21,8 @@ def open_image(path: Path) -> Optional[Image.Image]:
     Returns:
 
     """
+    from PIL import Image
+
     try:
         return Image.open(path)
     except (OSError, AttributeError):
@@ -41,7 +45,7 @@ def is_image_truncated(image: Image) -> bool:
         return True
 
 
-def get_image_shape(image: Image) -> Optional[tuple[int, int]]:
+def get_image_shape(image: Image) -> tuple[int, int] | None:
     """
 
     Args:
@@ -56,7 +60,7 @@ def get_image_shape(image: Image) -> Optional[tuple[int, int]]:
         return None
 
 
-def hash_image(image: Image) -> Optional[str]:
+def hash_image(image: Image) -> str | None:
     """
 
     Args:
@@ -65,13 +69,15 @@ def hash_image(image: Image) -> Optional[str]:
     Returns:
 
     """
+    import imagehash
+
     try:
         return str(imagehash.phash(image))
     except (OSError, AttributeError):
         return None
 
 
-def decode_byte_exif(exif_val: Union[str, bytes]) -> str:
+def decode_byte_exif(exif_val: str | bytes) -> str:
     """Decode byte encodings
 
     Args:
@@ -95,6 +101,8 @@ def extract_exif(image: Image) -> dict:
     Returns:
 
     """
+    from PIL import ExifTags
+
     try:
         exif_data = image._getexif()
         if exif_data is not None:
@@ -116,7 +124,7 @@ if HAS_PUREMAGIC:
     import puremagic
 
     # Checks the mime type to identify images
-    def path_is_image(file: Union[Path, str]) -> bool:
+    def path_is_image(file: Path | str) -> bool:
         try:
             return puremagic.magic_file(file)[0].mime_type.startswith("image")
         except Exception:
@@ -125,12 +133,12 @@ if HAS_PUREMAGIC:
 elif HAS_IMGHDR:
     import imghdr
 
-    def path_is_image(p: Union[Path, str]) -> bool:
+    def path_is_image(p: Path | str) -> bool:
         return imghdr.what(p) is not None
 
 else:
     from visions.utils.errors import VisionsDependencyError
 
-    def path_is_image(p: Union[Path, str]) -> bool:
+    def path_is_image(p: Path | str) -> bool:
         msg = "No image support available. Please install visions[type_image_path] to use these features."
         raise VisionsDependencyError(msg)
