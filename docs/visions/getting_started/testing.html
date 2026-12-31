@@ -6,14 +6,15 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Typeset testing &mdash; visions 0.8.2 documentation</title>
+  <title>Typeset testing &mdash; visions 0.8.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=dbee5847"></script>
+      <script src="../../_static/documentation_options.js?v=7f96dc5e"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/js/theme.js"></script>
@@ -114,8 +115,8 @@
 <p>To test a typeset we typically apply it to a collection of series and assess the type that is detected matches the one that is expected. Visions contains a collection of utility functions that can help you test your typeset. Additionally, you can reuse the extensive collection of series that visions uses internally.</p>
 <p>The name of the series is used as identifier:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">testable_series</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;numeric_series&#39;</span><span class="p">),</span>
-    <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">],</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;numeric_series_missing&#39;</span><span class="p">),</span>
+    <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],</span> <span class="n">name</span><span class="o">=</span><span class="s1">'numeric_series'</span><span class="p">),</span>
+    <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">],</span> <span class="n">name</span><span class="o">=</span><span class="s1">'numeric_series_missing'</span><span class="p">),</span>
 <span class="p">]</span>
 </pre></div>
 </div>
@@ -131,22 +132,22 @@
 <span class="n">typeset</span> <span class="o">=</span> <span class="n">YourTypeset</span><span class="p">()</span>
 
 <span class="n">contains_map</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="n">YourType1</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;int_series&quot;</span><span class="p">,</span> <span class="s2">&quot;int_range&quot;</span><span class="p">,},</span>
-    <span class="n">YourType2</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;path_series_linux&quot;</span><span class="p">,</span> <span class="s2">&quot;path_series_linux_missing&quot;</span><span class="p">,</span> <span class="s2">&quot;path_series_windows&quot;</span><span class="p">},</span>
-    <span class="n">YourType3</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;url_series&quot;</span><span class="p">,</span> <span class="s2">&quot;url_nan_series&quot;</span><span class="p">,</span> <span class="s2">&quot;url_none_series&quot;</span><span class="p">},</span>
+    <span class="n">YourType1</span><span class="p">:</span> <span class="p">{</span><span class="s2">"int_series"</span><span class="p">,</span> <span class="s2">"int_range"</span><span class="p">,},</span>
+    <span class="n">YourType2</span><span class="p">:</span> <span class="p">{</span><span class="s2">"path_series_linux"</span><span class="p">,</span> <span class="s2">"path_series_linux_missing"</span><span class="p">,</span> <span class="s2">"path_series_windows"</span><span class="p">},</span>
+    <span class="n">YourType3</span><span class="p">:</span> <span class="p">{</span><span class="s2">"url_series"</span><span class="p">,</span> <span class="s2">"url_nan_series"</span><span class="p">,</span> <span class="s2">"url_none_series"</span><span class="p">},</span>
     <span class="c1"># (...)</span>
 <span class="p">}</span>
 
 <span class="c1"># Generating the test cases</span>
 <span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">parametrize</span><span class="p">(</span><span class="o">**</span><span class="n">get_contains_cases</span><span class="p">(</span><span class="n">contains_map</span><span class="p">,</span> <span class="n">typeset</span><span class="p">))</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">test_contains</span><span class="p">(</span><span class="n">series</span><span class="p">,</span> <span class="nb">type</span><span class="p">,</span> <span class="n">member</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Test the generated combinations for &quot;series in type&quot;</span>
+<span class="w">    </span><span class="sd">"""Test the generated combinations for "series in type"</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        series: the series to test</span>
 <span class="sd">        type: the type to test against</span>
 <span class="sd">        member: the result</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">result</span><span class="p">,</span> <span class="n">message</span> <span class="o">=</span> <span class="n">contains</span><span class="p">(</span><span class="n">series</span><span class="p">,</span> <span class="nb">type</span><span class="p">,</span> <span class="n">member</span><span class="p">)</span>
     <span class="k">assert</span> <span class="n">result</span><span class="p">,</span> <span class="n">message</span>
 </pre></div>

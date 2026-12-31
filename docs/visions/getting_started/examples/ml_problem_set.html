@@ -6,14 +6,15 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Problem type inference &mdash; visions 0.8.2 documentation</title>
+  <title>Problem type inference &mdash; visions 0.8.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=dbee5847"></script>
+      <script src="../../../_static/documentation_options.js?v=7f96dc5e"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -159,8 +160,8 @@
 
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">contains_op</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">series</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-        <span class="n">state</span><span class="p">[</span><span class="s2">&quot;n_distinct&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;n_distinct&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="n">series</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span>
-        <span class="k">return</span> <span class="n">state</span><span class="p">[</span><span class="s2">&quot;n_distinct&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="mi">2</span>
+        <span class="n">state</span><span class="p">[</span><span class="s2">"n_distinct"</span><span class="p">]</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"n_distinct"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">series</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">state</span><span class="p">[</span><span class="s2">"n_distinct"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">2</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">Ordinal</span><span class="p">(</span><span class="n">visions</span><span class="o">.</span><span class="n">VisionsBaseType</span><span class="p">):</span>
@@ -219,7 +220,7 @@
 
 
 <span class="n">variable_set</span> <span class="o">=</span> <span class="n">VariableTypeset</span><span class="p">()</span>
-<span class="n">variable_set</span><span class="o">.</span><span class="n">output_graph</span><span class="p">(</span><span class="s2">&quot;variable_set.pdf&quot;</span><span class="p">)</span>
+<span class="n">variable_set</span><span class="o">.</span><span class="n">output_graph</span><span class="p">(</span><span class="s2">"variable_set.pdf"</span><span class="p">)</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">Classification</span><span class="p">(</span><span class="n">visions</span><span class="o">.</span><span class="n">VisionsBaseType</span><span class="p">):</span>
@@ -229,8 +230,8 @@
 
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">contains_op</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">series</span><span class="p">,</span> <span class="n">state</span><span class="p">):</span>
-        <span class="n">state</span><span class="p">[</span><span class="s2">&quot;dtype&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;dtype&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="n">variable_set</span><span class="o">.</span><span class="n">detect_type</span><span class="p">(</span><span class="n">series</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">state</span><span class="p">[</span><span class="s2">&quot;dtype&quot;</span><span class="p">]</span> <span class="ow">in</span> <span class="p">[</span><span class="n">Nominal</span><span class="p">,</span> <span class="n">Categorical</span><span class="p">,</span> <span class="n">Ordinal</span><span class="p">,</span> <span class="n">Binary</span><span class="p">]</span>
+        <span class="n">state</span><span class="p">[</span><span class="s2">"dtype"</span><span class="p">]</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"dtype"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">variable_set</span><span class="o">.</span><span class="n">detect_type</span><span class="p">(</span><span class="n">series</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">state</span><span class="p">[</span><span class="s2">"dtype"</span><span class="p">]</span> <span class="ow">in</span> <span class="p">[</span><span class="n">Nominal</span><span class="p">,</span> <span class="n">Categorical</span><span class="p">,</span> <span class="n">Ordinal</span><span class="p">,</span> <span class="n">Binary</span><span class="p">]</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">BinaryClassification</span><span class="p">(</span><span class="n">visions</span><span class="o">.</span><span class="n">VisionsBaseType</span><span class="p">):</span>
@@ -240,8 +241,8 @@
 
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">contains_op</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">series</span><span class="p">,</span> <span class="n">state</span><span class="p">):</span>
-        <span class="n">state</span><span class="p">[</span><span class="s2">&quot;dtype&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;dtype&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="n">variable_set</span><span class="o">.</span><span class="n">detect_type</span><span class="p">(</span><span class="n">series</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">state</span><span class="p">[</span><span class="s2">&quot;dtype&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">Binary</span>
+        <span class="n">state</span><span class="p">[</span><span class="s2">"dtype"</span><span class="p">]</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"dtype"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">variable_set</span><span class="o">.</span><span class="n">detect_type</span><span class="p">(</span><span class="n">series</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">state</span><span class="p">[</span><span class="s2">"dtype"</span><span class="p">]</span> <span class="o">==</span> <span class="n">Binary</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">MultiClassification</span><span class="p">(</span><span class="n">visions</span><span class="o">.</span><span class="n">VisionsBaseType</span><span class="p">):</span>
@@ -251,8 +252,8 @@
 
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">contains_op</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">series</span><span class="p">,</span> <span class="n">state</span><span class="p">):</span>
-        <span class="n">state</span><span class="p">[</span><span class="s2">&quot;dtype&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;dtype&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="n">variable_set</span><span class="o">.</span><span class="n">detect_type</span><span class="p">(</span><span class="n">series</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">state</span><span class="p">[</span><span class="s2">&quot;dtype&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="n">Binary</span>
+        <span class="n">state</span><span class="p">[</span><span class="s2">"dtype"</span><span class="p">]</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"dtype"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">variable_set</span><span class="o">.</span><span class="n">detect_type</span><span class="p">(</span><span class="n">series</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">state</span><span class="p">[</span><span class="s2">"dtype"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">Binary</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">Regression</span><span class="p">(</span><span class="n">visions</span><span class="o">.</span><span class="n">VisionsBaseType</span><span class="p">):</span>
@@ -262,8 +263,8 @@
 
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">contains_op</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">series</span><span class="p">,</span> <span class="n">state</span><span class="p">):</span>
-        <span class="n">state</span><span class="p">[</span><span class="s2">&quot;dtype&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;dtype&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="n">variable_set</span><span class="o">.</span><span class="n">detect_type</span><span class="p">(</span><span class="n">series</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">state</span><span class="p">[</span><span class="s2">&quot;dtype&quot;</span><span class="p">]</span> <span class="ow">in</span> <span class="p">[</span><span class="n">Continuous</span><span class="p">,</span> <span class="n">Discrete</span><span class="p">]</span>
+        <span class="n">state</span><span class="p">[</span><span class="s2">"dtype"</span><span class="p">]</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"dtype"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">variable_set</span><span class="o">.</span><span class="n">detect_type</span><span class="p">(</span><span class="n">series</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">state</span><span class="p">[</span><span class="s2">"dtype"</span><span class="p">]</span> <span class="ow">in</span> <span class="p">[</span><span class="n">Continuous</span><span class="p">,</span> <span class="n">Discrete</span><span class="p">]</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">PoissonRegression</span><span class="p">(</span><span class="n">visions</span><span class="o">.</span><span class="n">VisionsBaseType</span><span class="p">):</span>
@@ -273,16 +274,16 @@
 
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">contains_op</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">series</span><span class="p">,</span> <span class="n">state</span><span class="p">):</span>
-        <span class="n">state</span><span class="p">[</span><span class="s2">&quot;dtype&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;dtype&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="n">variable_set</span><span class="o">.</span><span class="n">detect_type</span><span class="p">(</span><span class="n">series</span><span class="p">)</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">state</span><span class="p">[</span><span class="s2">&quot;dtype&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">Discrete</span><span class="p">:</span>
+        <span class="n">state</span><span class="p">[</span><span class="s2">"dtype"</span><span class="p">]</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"dtype"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">variable_set</span><span class="o">.</span><span class="n">detect_type</span><span class="p">(</span><span class="n">series</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">state</span><span class="p">[</span><span class="s2">"dtype"</span><span class="p">]</span> <span class="o">==</span> <span class="n">Discrete</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">False</span>
 
-        <span class="c1"># This is a simplified test if poisson regression applies that doesn&#39;t take into account if</span>
+        <span class="c1"># This is a simplified test if poisson regression applies that doesn't take into account if</span>
         <span class="c1"># the ratio is significant</span>
-        <span class="n">state</span><span class="p">[</span><span class="s2">&quot;mean_var_ratio&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;mean_var_rate&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span>
+        <span class="n">state</span><span class="p">[</span><span class="s2">"mean_var_ratio"</span><span class="p">]</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"mean_var_rate"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span>
             <span class="n">series</span>
         <span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">var</span><span class="p">(</span><span class="n">series</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">state</span><span class="p">[</span><span class="s2">&quot;mean_var_ratio&quot;</span><span class="p">],</span> <span class="mi">1</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">state</span><span class="p">[</span><span class="s2">"mean_var_ratio"</span><span class="p">],</span> <span class="mi">1</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">NegBinomRegression</span><span class="p">(</span><span class="n">visions</span><span class="o">.</span><span class="n">VisionsBaseType</span><span class="p">):</span>
@@ -292,15 +293,15 @@
 
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">contains_op</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">series</span><span class="p">,</span> <span class="n">state</span><span class="p">):</span>
-        <span class="n">state</span><span class="p">[</span><span class="s2">&quot;dtype&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;dtype&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="n">variable_set</span><span class="o">.</span><span class="n">detect_type</span><span class="p">(</span><span class="n">series</span><span class="p">)</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">state</span><span class="p">[</span><span class="s2">&quot;dtype&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">Discrete</span><span class="p">:</span>
+        <span class="n">state</span><span class="p">[</span><span class="s2">"dtype"</span><span class="p">]</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"dtype"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">variable_set</span><span class="o">.</span><span class="n">detect_type</span><span class="p">(</span><span class="n">series</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">state</span><span class="p">[</span><span class="s2">"dtype"</span><span class="p">]</span> <span class="o">==</span> <span class="n">Discrete</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">False</span>
 
         <span class="c1"># See comment at poisson regression</span>
-        <span class="n">state</span><span class="p">[</span><span class="s2">&quot;mean_var_ratio&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;mean_var_rate&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span>
+        <span class="n">state</span><span class="p">[</span><span class="s2">"mean_var_ratio"</span><span class="p">]</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"mean_var_rate"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span>
             <span class="n">series</span>
         <span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">var</span><span class="p">(</span><span class="n">series</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">state</span><span class="p">[</span><span class="s2">&quot;mean_var_ratio&quot;</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">1.05</span>
+        <span class="k">return</span> <span class="n">state</span><span class="p">[</span><span class="s2">"mean_var_ratio"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">1.05</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">OrdinalRegression</span><span class="p">(</span><span class="n">visions</span><span class="o">.</span><span class="n">VisionsBaseType</span><span class="p">):</span>
@@ -310,8 +311,8 @@
 
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">contains_op</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">series</span><span class="p">,</span> <span class="n">state</span><span class="p">):</span>
-        <span class="n">state</span><span class="p">[</span><span class="s2">&quot;dtype&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;dtype&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="n">variable_set</span><span class="o">.</span><span class="n">detect_type</span><span class="p">(</span><span class="n">series</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">state</span><span class="p">[</span><span class="s2">&quot;dtype&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">Ordinal</span>
+        <span class="n">state</span><span class="p">[</span><span class="s2">"dtype"</span><span class="p">]</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"dtype"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">variable_set</span><span class="o">.</span><span class="n">detect_type</span><span class="p">(</span><span class="n">series</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">state</span><span class="p">[</span><span class="s2">"dtype"</span><span class="p">]</span> <span class="o">==</span> <span class="n">Ordinal</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">MLProblemTypeset</span><span class="p">(</span><span class="n">visions</span><span class="o">.</span><span class="n">VisionsTypeset</span><span class="p">):</span>
@@ -330,15 +331,15 @@
 
 
 <span class="n">problem_set</span> <span class="o">=</span> <span class="n">MLProblemTypeset</span><span class="p">()</span>
-<span class="n">problem_set</span><span class="o">.</span><span class="n">output_graph</span><span class="p">(</span><span class="s2">&quot;problem_set.pdf&quot;</span><span class="p">)</span>
+<span class="n">problem_set</span><span class="o">.</span><span class="n">output_graph</span><span class="p">(</span><span class="s2">"problem_set.pdf"</span><span class="p">)</span>
 
 
 <span class="c1"># Example</span>
 <span class="n">dataset</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
     <span class="p">{</span>
-        <span class="s2">&quot;target_3&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;cat&quot;</span><span class="p">,</span> <span class="s2">&quot;dog&quot;</span><span class="p">,</span> <span class="s2">&quot;dog&quot;</span><span class="p">,</span> <span class="s2">&quot;cat&quot;</span><span class="p">,</span> <span class="s2">&quot;horse&quot;</span><span class="p">],</span>
-        <span class="s2">&quot;target_2&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;cat&quot;</span><span class="p">,</span> <span class="s2">&quot;dog&quot;</span><span class="p">,</span> <span class="s2">&quot;dog&quot;</span><span class="p">,</span> <span class="s2">&quot;cat&quot;</span><span class="p">,</span> <span class="s2">&quot;dog&quot;</span><span class="p">],</span>
-        <span class="s2">&quot;target_num&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>
+        <span class="s2">"target_3"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"cat"</span><span class="p">,</span> <span class="s2">"dog"</span><span class="p">,</span> <span class="s2">"dog"</span><span class="p">,</span> <span class="s2">"cat"</span><span class="p">,</span> <span class="s2">"horse"</span><span class="p">],</span>
+        <span class="s2">"target_2"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"cat"</span><span class="p">,</span> <span class="s2">"dog"</span><span class="p">,</span> <span class="s2">"dog"</span><span class="p">,</span> <span class="s2">"cat"</span><span class="p">,</span> <span class="s2">"dog"</span><span class="p">],</span>
+        <span class="s2">"target_num"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>
     <span class="p">}</span>
 <span class="p">)</span>
 
@@ -348,9 +349,9 @@
     <span class="n">problem_type</span> <span class="o">=</span> <span class="n">get_type_from_path</span><span class="p">(</span><span class="n">problem_types</span><span class="p">)</span>
 
     <span class="nb">print</span><span class="p">(</span>
-        <span class="sa">f</span><span class="s2">&quot;The target variable &#39;</span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2">&#39; is of the </span><span class="si">{</span><span class="n">state</span><span class="p">[</span><span class="s1">&#39;dtype&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> statistical type.&quot;</span>
+        <span class="sa">f</span><span class="s2">"The target variable '</span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2">' is of the </span><span class="si">{</span><span class="n">state</span><span class="p">[</span><span class="s1">'dtype'</span><span class="p">]</span><span class="si">}</span><span class="s2"> statistical type."</span>
     <span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Our logic found that a </span><span class="si">{</span><span class="n">problem_type</span><span class="si">}</span><span class="s2"> model should be used.&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Our logic found that a </span><span class="si">{</span><span class="n">problem_type</span><span class="si">}</span><span class="s2"> model should be used."</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>

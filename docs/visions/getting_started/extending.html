@@ -6,14 +6,15 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Extending &mdash; visions 0.8.2 documentation</title>
+  <title>Extending &mdash; visions 0.8.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=dbee5847"></script>
+      <script src="../../_static/documentation_options.js?v=7f96dc5e"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/js/theme.js"></script>
@@ -130,12 +131,12 @@
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">Ordinal</span><span class="p">(</span><span class="n">VisionsBaseType</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;**Ordinal** implementation of :class:`visions.types.VisionsBaseType`.</span>
+<span class="w">    </span><span class="sd">"""**Ordinal** implementation of :class:`visions.types.VisionsBaseType`.</span>
 <span class="sd">    Examples:</span>
-<span class="sd">        &gt;&gt;&gt; x = pd.Series([1, 2, 3, 1, 1], dtype=&#39;category&#39;)</span>
+<span class="sd">        &gt;&gt;&gt; x = pd.Series([1, 2, 3, 1, 1], dtype='category')</span>
 <span class="sd">        &gt;&gt;&gt; x in visions.Ordinal</span>
 <span class="sd">        True</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_relations</span><span class="p">():</span>
@@ -197,7 +198,7 @@ We can use the <code class="docutils literal notranslate"><span class="pre">crea
 
 
  <span class="n">MyDateTime</span> <span class="o">=</span> <span class="n">create_type</span><span class="p">(</span>
-     <span class="s2">&quot;MyDateTime&quot;</span><span class="p">,</span>
+     <span class="s2">"MyDateTime"</span><span class="p">,</span>
      <span class="n">contains</span><span class="o">=</span><span class="n">DateTime</span><span class="o">.</span><span class="n">contains_op</span><span class="p">,</span>
      <span class="n">identity</span><span class="o">=</span><span class="n">Generic</span><span class="p">,</span>
      <span class="n">inference</span><span class="o">=</span><span class="n">InferenceRelation</span><span class="p">(</span>
@@ -216,7 +217,7 @@ We can use the <code class="docutils literal notranslate"><span class="pre">crea
 <p class="admonition-title">Hint</p>
 <p>While developing new type relations, you can use this helper function to debug:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">column</span><span class="p">,</span> <span class="n">type_before</span><span class="p">,</span> <span class="n">type_after</span> <span class="ow">in</span> <span class="n">compare_detect_inference_frame</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">typeset</span><span class="p">):</span>
-     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">column</span><span class="si">}</span><span class="s2"> was </span><span class="si">{</span><span class="n">type_before</span><span class="si">}</span><span class="s2"> is </span><span class="si">{</span><span class="n">type_after</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">column</span><span class="si">}</span><span class="s2"> was </span><span class="si">{</span><span class="n">type_before</span><span class="si">}</span><span class="s2"> is </span><span class="si">{</span><span class="n">type_after</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Please read the <code class="docutils literal notranslate"><span class="pre">Type</span> <span class="pre">changes</span></code> section in the <a class="reference internal" href="../api/functional.html"><span class="doc">functional API documentation</span></a> for more details.</p>
@@ -232,7 +233,7 @@ typesets or define your own from scratch.</p>
 <div class="literal-block-wrapper docutils container" id="id2">
 <div class="code-block-caption"><span class="caption-text">Custom time typeset</span><a class="headerlink" href="#id2" title="Link to this code"></a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">CustomSet</span><span class="p">(</span><span class="n">VisionTypeset</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Typeset that exclusively supports time related types</span>
+<span class="w">    </span><span class="sd">"""Typeset that exclusively supports time related types</span>
 
 <span class="sd">    Includes support for the following types:</span>
 
@@ -241,7 +242,7 @@ typesets or define your own from scratch.</p>
 <span class="sd">    - Date</span>
 <span class="sd">    - Time</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">types</span> <span class="o">=</span> <span class="p">[</span>

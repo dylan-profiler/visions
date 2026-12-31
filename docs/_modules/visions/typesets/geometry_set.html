@@ -5,14 +5,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>visions.typesets.geometry_set &mdash; visions 0.8.2 documentation</title>
+  <title>visions.typesets.geometry_set &mdash; visions 0.8.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=dbee5847"></script>
+      <script src="../../../_static/documentation_options.js?v=7f96dc5e"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -122,7 +123,7 @@
 <div class="viewcode-block" id="GeometrySet">
 <a class="viewcode-back" href="../../../visions/api/_autosummary/visions.typesets.geometry_set.html#visions.typesets.geometry_set.GeometrySet">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">GeometrySet</span><span class="p">(</span><span class="n">VisionsTypeset</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Standard visions typeset with shapely geometry support</span>
+<span class="w">    </span><span class="sd">"""Standard visions typeset with shapely geometry support</span>
 
 <span class="sd">    Includes support for the following types:</span>
 
@@ -137,7 +138,7 @@
 <span class="sd">    - TimeDelta</span>
 <span class="sd">    - Geometry</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">types</span> <span class="o">=</span> <span class="p">{</span>
@@ -159,9 +160,9 @@
             <span class="kn">import</span><span class="w"> </span><span class="nn">shapely</span>
         <span class="k">except</span> <span class="ne">ImportError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;This typeset requires dependencies that are currently not installed (</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">). &quot;</span>
-                <span class="s2">&quot;You can follow the installation instructions to resolve this issue: &quot;</span>
-                <span class="s2">&quot;https://dylan-profiler.github.io/visions/visions/getting_started/installation.html&quot;</span>
+                <span class="sa">f</span><span class="s2">"This typeset requires dependencies that are currently not installed (</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">). "</span>
+                <span class="s2">"You can follow the installation instructions to resolve this issue: "</span>
+                <span class="s2">"https://dylan-profiler.github.io/visions/visions/getting_started/installation.html"</span>
             <span class="p">)</span></div>
 
 </pre></div>

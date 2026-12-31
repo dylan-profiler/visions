@@ -5,14 +5,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>visions.types.type &mdash; visions 0.8.2 documentation</title>
+  <title>visions.types.type &mdash; visions 0.8.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=dbee5847"></script>
+      <script src="../../../_static/documentation_options.js?v=7f96dc5e"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -116,20 +117,20 @@
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">RelationsIterManager</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Class to enable to treat relations as dict&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Class to enable to treat relations as dict"""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">relations</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">TypeRelation</span><span class="p">]):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_keys</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="s2">&quot;Type[VisionsBaseType]&quot;</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_keys</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="s2">"Type[VisionsBaseType]"</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
             <span class="n">item</span><span class="o">.</span><span class="n">related_type</span><span class="p">:</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">item</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">relations</span><span class="p">)</span>
         <span class="p">}</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">values</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">relations</span><span class="p">)</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__getitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">index</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="s2">&quot;Type[VisionsBaseType]&quot;</span><span class="p">,</span> <span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">TypeRelation</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__getitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">index</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="s2">"Type[VisionsBaseType]"</span><span class="p">,</span> <span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">TypeRelation</span><span class="p">:</span>
         <span class="n">idx</span> <span class="o">=</span> <span class="n">index</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">_keys</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span>
-        <span class="bp">self</span><span class="p">,</span> <span class="n">index</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="s2">&quot;Type[VisionsBaseType]&quot;</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">default</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="n">_DEFAULT</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">index</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="s2">"Type[VisionsBaseType]"</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">default</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="n">_DEFAULT</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Union</span><span class="p">[</span><span class="n">TypeRelation</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="k">return</span> <span class="bp">self</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
@@ -209,10 +210,10 @@
 <div class="viewcode-block" id="VisionsBaseType">
 <a class="viewcode-back" href="../../../visions/api/_autosummary/visions.types.type.VisionsBaseType.html#visions.types.type.VisionsBaseType">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">VisionsBaseType</span><span class="p">(</span><span class="n">metaclass</span><span class="o">=</span><span class="n">VisionsBaseTypeMeta</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Abstract implementation of a vision type.</span>
+<span class="w">    </span><span class="sd">"""Abstract implementation of a vision type.</span>
 
 <span class="sd">    Provides a common API for building custom visions data types.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
 <div class="viewcode-block" id="VisionsBaseType.__init__">
 <a class="viewcode-back" href="../../../visions/api/_autosummary/visions.types.type.VisionsBaseType.html#visions.types.type.VisionsBaseType.__init__">[docs]</a>
@@ -227,14 +228,14 @@
 
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">register_transformer</span><span class="p">(</span>
-        <span class="bp">cls</span><span class="p">,</span> <span class="n">relation</span><span class="p">:</span> <span class="s2">&quot;Type[VisionsBaseType]&quot;</span><span class="p">,</span> <span class="n">dispatch_type</span><span class="p">:</span> <span class="n">Any</span>
+        <span class="bp">cls</span><span class="p">,</span> <span class="n">relation</span><span class="p">:</span> <span class="s2">"Type[VisionsBaseType]"</span><span class="p">,</span> <span class="n">dispatch_type</span><span class="p">:</span> <span class="n">Any</span>
     <span class="p">):</span>
         <span class="n">relation_transformer</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">relations</span><span class="p">[</span><span class="n">relation</span><span class="p">]</span><span class="o">.</span><span class="n">transformer</span>
         <span class="k">return</span> <span class="n">cast</span><span class="p">(</span><span class="n">Any</span><span class="p">,</span> <span class="n">relation_transformer</span><span class="p">)</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">dispatch_type</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span>
 
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">register_relationship</span><span class="p">(</span>
-        <span class="bp">cls</span><span class="p">,</span> <span class="n">relation</span><span class="p">:</span> <span class="s2">&quot;Type[VisionsBaseType]&quot;</span><span class="p">,</span> <span class="n">dispatch_type</span><span class="p">:</span> <span class="n">Any</span>
+        <span class="bp">cls</span><span class="p">,</span> <span class="n">relation</span><span class="p">:</span> <span class="s2">"Type[VisionsBaseType]"</span><span class="p">,</span> <span class="n">dispatch_type</span><span class="p">:</span> <span class="n">Any</span>
     <span class="p">):</span>
         <span class="n">relation_relationship</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">relations</span><span class="p">[</span><span class="n">relation</span><span class="p">]</span><span class="o">.</span><span class="n">relationship</span>
         <span class="k">return</span> <span class="n">cast</span><span class="p">(</span><span class="n">Any</span><span class="p">,</span> <span class="n">relation_relationship</span><span class="p">)</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">dispatch_type</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span>

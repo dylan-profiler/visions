@@ -6,14 +6,15 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Casting example &mdash; visions 0.8.2 documentation</title>
+  <title>Casting example &mdash; visions 0.8.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=dbee5847"></script>
+      <script src="../../../_static/documentation_options.js?v=7f96dc5e"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -126,16 +127,16 @@
 <span class="c1"># Create a DataFrame from our data</span>
 <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
     <span class="p">{</span>
-        <span class="s2">&quot;numbers_with_nan&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">],</span>
-        <span class="s2">&quot;url&quot;</span><span class="p">:</span> <span class="p">[</span>
-            <span class="s2">&quot;http://www.cwi.nl:80/</span><span class="si">%7E</span><span class="s2">guido/Python.html&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;https://numpy.org/&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;https://github.com/pandas-profiling/pandas-profiling&quot;</span><span class="p">,</span>
+        <span class="s2">"numbers_with_nan"</span><span class="p">:</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">],</span>
+        <span class="s2">"url"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="s2">"http://www.cwi.nl:80/</span><span class="si">%7E</span><span class="s2">guido/Python.html"</span><span class="p">,</span>
+            <span class="s2">"https://numpy.org/"</span><span class="p">,</span>
+            <span class="s2">"https://github.com/pandas-profiling/pandas-profiling"</span><span class="p">,</span>
         <span class="p">],</span>
-        <span class="s2">&quot;uuid&quot;</span><span class="p">:</span> <span class="p">[</span>
-            <span class="s2">&quot;0b8a22ca-80ad-4df5-85ac-fa49c44b7ede&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;aaa381d6-8442-4f63-88c8-7c900e9a23c6&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;00000000-0000-0000-0000-000000000000&quot;</span><span class="p">,</span>
+        <span class="s2">"uuid"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="s2">"0b8a22ca-80ad-4df5-85ac-fa49c44b7ede"</span><span class="p">,</span>
+            <span class="s2">"aaa381d6-8442-4f63-88c8-7c900e9a23c6"</span><span class="p">,</span>
+            <span class="s2">"00000000-0000-0000-0000-000000000000"</span><span class="p">,</span>
         <span class="p">],</span>
     <span class="p">}</span>
 <span class="p">)</span>
@@ -147,7 +148,7 @@
 
 <span class="c1"># Detect the type (without casting)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">detect_type</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">typeset</span><span class="p">))</span>
-<span class="c1"># {&#39;numbers_with_nan&#39;: Float, &#39;url&#39;: String, &#39;uuid&#39;: String}</span>
+<span class="c1"># {'numbers_with_nan': Float, 'url': String, 'uuid': String}</span>
 
 <span class="c1"># Cast the dataframe to inferred types</span>
 <span class="n">cast_df</span> <span class="o">=</span> <span class="n">cast_to_inferred</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">typeset</span><span class="p">)</span>
@@ -159,7 +160,7 @@
 
 <span class="c1"># Print the inferred types</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">infer_type</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">typeset</span><span class="p">))</span>
-<span class="c1"># {&#39;numbers_with_nan&#39;: Integer, &#39;url&#39;: URL, &#39;uuid&#39;: UUID}</span>
+<span class="c1"># {'numbers_with_nan': Integer, 'url': URL, 'uuid': UUID}</span>
 </pre></div>
 </div>
 </div>

@@ -5,14 +5,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>visions.types.file &mdash; visions 0.8.2 documentation</title>
+  <title>visions.types.file &mdash; visions 0.8.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=dbee5847"></script>
+      <script src="../../../_static/documentation_options.js?v=7f96dc5e"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -116,15 +117,15 @@
 <div class="viewcode-block" id="File">
 <a class="viewcode-back" href="../../../visions/api/_autosummary/visions.types.file.html#visions.types.file.File">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">File</span><span class="p">(</span><span class="n">VisionsBaseType</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;**File** implementation of :class:`visions.types.type.VisionsBaseType`.</span>
+<span class="w">    </span><span class="sd">"""**File** implementation of :class:`visions.types.type.VisionsBaseType`.</span>
 <span class="sd">    (i.e. existing path)</span>
 
 <span class="sd">    Examples:</span>
 <span class="sd">        &gt;&gt;&gt; import pathlib</span>
-<span class="sd">        &gt;&gt;&gt; x = [pathlib.Path(&#39;/home/user/file.txt&#39;), pathlib.Path(&#39;/home/user/test2.txt&#39;)]</span>
+<span class="sd">        &gt;&gt;&gt; x = [pathlib.Path('/home/user/file.txt'), pathlib.Path('/home/user/test2.txt')]</span>
 <span class="sd">        &gt;&gt;&gt; x in visions.File</span>
 <span class="sd">        True</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_relations</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">TypeRelation</span><span class="p">]:</span>

@@ -5,14 +5,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>visions.functional &mdash; visions 0.8.2 documentation</title>
+  <title>visions.functional &mdash; visions 0.8.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=dbee5847"></script>
+      <script src="../../_static/documentation_options.js?v=7f96dc5e"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/js/theme.js"></script>
@@ -117,7 +118,7 @@
 <div class="viewcode-block" id="cast_to_detected">
 <a class="viewcode-back" href="../../visions/api/_autosummary/visions.functional.cast_to_detected.html#visions.functional.cast_to_detected">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">cast_to_detected</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">typeset</span><span class="p">:</span> <span class="n">VisionsTypeset</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Sequence</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Casts a DataFrame into a typeset by first performing column wise type detection against</span>
+<span class="w">    </span><span class="sd">"""Casts a DataFrame into a typeset by first performing column wise type detection against</span>
 <span class="sd">    a provided typeset</span>
 
 <span class="sd">    Args:</span>
@@ -126,7 +127,7 @@
 
 <span class="sd">    Returns:</span>
 <span class="sd">        A tuple of the casted DataFrame and the types to which the columns were cast</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">return</span> <span class="n">typeset</span><span class="o">.</span><span class="n">cast_to_detected</span><span class="p">(</span><span class="n">data</span><span class="p">)</span></div>
 
 
@@ -134,7 +135,7 @@
 <div class="viewcode-block" id="cast_to_inferred">
 <a class="viewcode-back" href="../../visions/api/_autosummary/visions.functional.cast_to_inferred.html#visions.functional.cast_to_inferred">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">cast_to_inferred</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">typeset</span><span class="p">:</span> <span class="n">VisionsTypeset</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Sequence</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Casts a DataFrame into a typeset by first performing column wise type inference against</span>
+<span class="w">    </span><span class="sd">"""Casts a DataFrame into a typeset by first performing column wise type inference against</span>
 <span class="sd">    a provided typeset</span>
 
 <span class="sd">    Args:</span>
@@ -143,7 +144,7 @@
 
 <span class="sd">    Returns:</span>
 <span class="sd">        A tuple of the casted DataFrame and the types to which the columns were cast</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">return</span> <span class="n">typeset</span><span class="o">.</span><span class="n">cast_to_inferred</span><span class="p">(</span><span class="n">data</span><span class="p">)</span></div>
 
 
@@ -151,7 +152,7 @@
 <div class="viewcode-block" id="infer_type">
 <a class="viewcode-back" href="../../visions/api/_autosummary/visions.functional.infer_type.html#visions.functional.infer_type">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">infer_type</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">typeset</span><span class="p">:</span> <span class="n">VisionsTypeset</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Union</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">T</span><span class="p">],</span> <span class="n">T</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Infer the current types of each column in the DataFrame given the typeset.</span>
+<span class="w">    </span><span class="sd">"""Infer the current types of each column in the DataFrame given the typeset.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        data: the DataFrame to infer types on</span>
@@ -159,7 +160,7 @@
 
 <span class="sd">    Returns:</span>
 <span class="sd">        A dictionary with a mapping from column name to type</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">return</span> <span class="n">typeset</span><span class="o">.</span><span class="n">infer_type</span><span class="p">(</span><span class="n">data</span><span class="p">)</span></div>
 
 
@@ -167,7 +168,7 @@
 <div class="viewcode-block" id="detect_type">
 <a class="viewcode-back" href="../../visions/api/_autosummary/visions.functional.detect_type.html#visions.functional.detect_type">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">detect_type</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">typeset</span><span class="p">:</span> <span class="n">VisionsTypeset</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Union</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">T</span><span class="p">],</span> <span class="n">T</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Detect the type in the base graph</span>
+<span class="w">    </span><span class="sd">"""Detect the type in the base graph</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        data: the DataFrame to detect types on</span>
@@ -175,7 +176,7 @@
 
 <span class="sd">    Returns:</span>
 <span class="sd">        A dictionary with a mapping from column name to type</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">return</span> <span class="n">typeset</span><span class="o">.</span><span class="n">detect_type</span><span class="p">(</span><span class="n">data</span><span class="p">)</span></div>
 
 
@@ -185,7 +186,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">compare_detect_inference_frame</span><span class="p">(</span>
     <span class="n">data</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">typeset</span><span class="p">:</span> <span class="n">VisionsTypeset</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">T</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Compare the types given by inference on the base graph and the relational graph</span>
+<span class="w">    </span><span class="sd">"""Compare the types given by inference on the base graph and the relational graph</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        data: the sequence to detect types on</span>
@@ -193,12 +194,12 @@
 
 <span class="sd">    Examples:</span>
 <span class="sd">        &gt;&gt;&gt; for column, type_before, type_after in compare_detect_inference_frame(data, typeset):</span>
-<span class="sd">        &gt;&gt;&gt;    print(f&quot;{column} was {type_before} is {type_after}&quot;)</span>
+<span class="sd">        &gt;&gt;&gt;    print(f"{column} was {type_before} is {type_after}")</span>
 
 <span class="sd">    See Also:</span>
 <span class="sd">        :doc:`type_inference_report_frame &lt;visions.functional.type_inference_report_frame&gt;`:</span>
 <span class="sd">            Formatted report of the output of this function</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">comparisons</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="n">detected_types</span> <span class="o">=</span> <span class="n">detect_type</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">typeset</span><span class="p">)</span>
     <span class="n">inferred_types</span> <span class="o">=</span> <span class="n">infer_type</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">typeset</span><span class="p">)</span>
@@ -217,7 +218,7 @@
 <div class="viewcode-block" id="type_inference_report_frame">
 <a class="viewcode-back" href="../../visions/api/_autosummary/visions.functional.type_inference_report_frame.html#visions.functional.type_inference_report_frame">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">type_inference_report_frame</span><span class="p">(</span><span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">typeset</span><span class="p">:</span> <span class="n">VisionsTypeset</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return formatted report of the output of `compare_detect_inference_frame`.</span>
+<span class="w">    </span><span class="sd">"""Return formatted report of the output of `compare_detect_inference_frame`.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        df: the DataFrame to detect types on</span>
@@ -232,31 +233,31 @@
 <span class="sd">        &gt;&gt;&gt; from visions.typesets import StandardSet</span>
 <span class="sd">        &gt;&gt;&gt;</span>
 <span class="sd">        &gt;&gt;&gt; typeset = StandardSet()</span>
-<span class="sd">        &gt;&gt;&gt; df = pd.read_csv(&#39;dataset.csv&#39;)</span>
+<span class="sd">        &gt;&gt;&gt; df = pd.read_csv('dataset.csv')</span>
 <span class="sd">        &gt;&gt;&gt;</span>
 <span class="sd">        &gt;&gt;&gt; report = type_inference_report_frame(df, typeset)</span>
 <span class="sd">        &gt;&gt;&gt; print(report)</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">padding</span> <span class="o">=</span> <span class="mi">5</span>
     <span class="n">max_column_length</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">column</span><span class="p">)</span> <span class="k">for</span> <span class="n">column</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span> <span class="o">+</span> <span class="n">padding</span>
     <span class="n">max_type_length</span> <span class="o">=</span> <span class="mi">30</span>
 
-    <span class="n">report</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+    <span class="n">report</span> <span class="o">=</span> <span class="s2">""</span>
     <span class="n">change_count</span> <span class="o">=</span> <span class="mi">0</span>
     <span class="k">for</span> <span class="n">column</span><span class="p">,</span> <span class="n">type_before</span><span class="p">,</span> <span class="n">type_after</span> <span class="ow">in</span> <span class="n">compare_detect_inference_frame</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">typeset</span><span class="p">):</span>
         <span class="n">changed</span> <span class="o">=</span> <span class="n">type_before</span> <span class="o">!=</span> <span class="n">type_after</span>
         <span class="k">if</span> <span class="n">changed</span><span class="p">:</span>
-            <span class="n">fill</span> <span class="o">=</span> <span class="s2">&quot;!=&quot;</span>
+            <span class="n">fill</span> <span class="o">=</span> <span class="s2">"!="</span>
             <span class="n">change_count</span> <span class="o">+=</span> <span class="mi">1</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">fill</span> <span class="o">=</span> <span class="s2">&quot;==&quot;</span>
+            <span class="n">fill</span> <span class="o">=</span> <span class="s2">"=="</span>
         <span class="n">report</span> <span class="o">+=</span> <span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">column</span><span class="si">:</span><span class="s2"> &lt;</span><span class="si">{</span><span class="n">max_column_length</span><span class="si">}}</span><span class="s2"> </span><span class="si">{</span><span class="n">type_before</span><span class="si">:</span><span class="s2"> &lt;</span><span class="si">{</span><span class="n">max_type_length</span><span class="si">}}</span><span class="s2"> &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">fill</span><span class="si">}</span><span class="s2"> &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">type_after</span><span class="si">:</span><span class="s2"> &lt;</span><span class="si">{</span><span class="n">max_type_length</span><span class="si">}}</span><span class="s2"> </span><span class="se">\n</span><span class="s2">&quot;</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">column</span><span class="si">:</span><span class="s2"> &lt;</span><span class="si">{</span><span class="n">max_column_length</span><span class="si">}}</span><span class="s2"> </span><span class="si">{</span><span class="n">type_before</span><span class="si">:</span><span class="s2"> &lt;</span><span class="si">{</span><span class="n">max_type_length</span><span class="si">}}</span><span class="s2"> "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">fill</span><span class="si">}</span><span class="s2"> "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">type_after</span><span class="si">:</span><span class="s2"> &lt;</span><span class="si">{</span><span class="n">max_type_length</span><span class="si">}}</span><span class="s2"> </span><span class="se">\n</span><span class="s2">"</span>
         <span class="p">)</span>
     <span class="n">report</span> <span class="o">+=</span> <span class="p">(</span>
-        <span class="s2">&quot;In total </span><span class="si">{change_count}</span><span class="s2"> out of </span><span class="si">{type_count}</span><span class="s2"> types were changed.</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+        <span class="s2">"In total </span><span class="si">{change_count}</span><span class="s2"> out of </span><span class="si">{type_count}</span><span class="s2"> types were changed.</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
             <span class="n">change_count</span><span class="o">=</span><span class="n">change_count</span><span class="p">,</span> <span class="n">type_count</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
         <span class="p">)</span>
     <span class="p">)</span>
