@@ -2,6 +2,7 @@ from collections.abc import Sequence
 
 from visions.backends.python.series_utils import sequence_not_empty
 from visions.backends.python.types.float import no_leading_zeros
+from visions.backends.shared.complex_notation import parse_complex_values
 from visions.types.complex import Complex
 from visions.types.string import String
 
@@ -17,7 +18,7 @@ def string_is_complex(sequence: Sequence, state: dict) -> bool:
 
 @Complex.register_transformer(String, Sequence)
 def string_to_complex(sequence: Sequence, state: dict) -> Sequence:
-    return list(map(complex, sequence))
+    return parse_complex_values(sequence)
 
 
 @Complex.contains_op.register
